@@ -294,7 +294,7 @@ class PdfSecurityOptimizeEngine {
     }
 
     /**
-     * Acrobat Pro "Sanitize Document": removes metadata, comments/annotations,
+     * "Sanitize Document": removes metadata, comments/annotations,
      * bookmarks/outline, open actions, and interactive form entries.
      */
     suspend fun sanitizeDocument(

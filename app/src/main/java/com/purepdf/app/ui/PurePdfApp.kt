@@ -26,7 +26,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.purepdf.app.AppContainer
-import com.purepdf.app.domain.model.AcrobatToolId
+import com.purepdf.app.domain.model.PdfToolId
 import com.purepdf.app.domain.model.AnnotationToolType
 import com.purepdf.app.domain.model.PdfDocumentItem
 import com.purepdf.app.ui.components.DocumentPickerBottomSheet
@@ -51,7 +51,7 @@ fun PurePdfApp(
     val navController = rememberNavController()
     val documents by container.documentRepository.documents.collectAsState()
 
-    var pendingToolRequiringDoc by remember { mutableStateOf<AcrobatToolId?>(null) }
+    var pendingToolRequiringDoc by remember { mutableStateOf<PdfToolId?>(null) }
 
     val openPdfLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.OpenDocument()
@@ -101,45 +101,45 @@ fun PurePdfApp(
         }
     }
 
-    fun dispatchToolWithDoc(toolId: AcrobatToolId, doc: PdfDocumentItem) {
+    fun dispatchToolWithDoc(toolId: PdfToolId, doc: PdfDocumentItem) {
         when (toolId) {
-            AcrobatToolId.VIEW_READ -> navController.navigate("viewer/${doc.id}/${AnnotationToolType.NONE.name}")
-            AcrobatToolId.ANNOTATE -> navController.navigate("viewer/${doc.id}/${AnnotationToolType.HIGHLIGHT.name}")
-            AcrobatToolId.EDIT_TEXT_IMAGE -> navController.navigate("viewer/${doc.id}/${AnnotationToolType.TEXT_BOX.name}")
-            AcrobatToolId.REDACT -> navController.navigate("viewer/${doc.id}/${AnnotationToolType.REDACT.name}")
-            AcrobatToolId.FILL_SIGN -> navController.navigate("viewer/${doc.id}/${AnnotationToolType.SIGNATURE.name}")
-            AcrobatToolId.CREATE_FORM -> navController.navigate("viewer/${doc.id}/${AnnotationToolType.FORM_FIELD.name}")
-            AcrobatToolId.ORGANIZE_PAGES,
-            AcrobatToolId.CROP_PAGES,
-            AcrobatToolId.ROTATE_PAGES,
-            AcrobatToolId.EXTRACT_PAGES -> navController.navigate("organize/${doc.id}")
-            AcrobatToolId.COMPRESS_PDF -> navController.navigate("protect/${doc.id}/compress")
-            AcrobatToolId.PROTECT_PASSWORD -> navController.navigate("protect/${doc.id}/protect")
-            AcrobatToolId.UNLOCK_PDF -> navController.navigate("protect/${doc.id}/unlock")
-            AcrobatToolId.WATERMARK -> navController.navigate("protect/${doc.id}/watermark")
-            AcrobatToolId.HEADER_FOOTER_BATES -> navController.navigate("protect/${doc.id}/header")
-            AcrobatToolId.FLATTEN_PDF,
-            AcrobatToolId.SANITIZE_PDF -> navController.navigate("protect/${doc.id}/sanitize")
-            AcrobatToolId.METADATA_PROPERTIES -> navController.navigate("protect/${doc.id}/metadata")
-            AcrobatToolId.OCR_RECOGNIZE -> navController.navigate("ocr?docId=${doc.id}")
+            PdfToolId.VIEW_READ -> navController.navigate("viewer/${doc.id}/${AnnotationToolType.NONE.name}")
+            PdfToolId.ANNOTATE -> navController.navigate("viewer/${doc.id}/${AnnotationToolType.HIGHLIGHT.name}")
+            PdfToolId.EDIT_TEXT_IMAGE -> navController.navigate("viewer/${doc.id}/${AnnotationToolType.TEXT_BOX.name}")
+            PdfToolId.REDACT -> navController.navigate("viewer/${doc.id}/${AnnotationToolType.REDACT.name}")
+            PdfToolId.FILL_SIGN -> navController.navigate("viewer/${doc.id}/${AnnotationToolType.SIGNATURE.name}")
+            PdfToolId.CREATE_FORM -> navController.navigate("viewer/${doc.id}/${AnnotationToolType.FORM_FIELD.name}")
+            PdfToolId.ORGANIZE_PAGES,
+            PdfToolId.CROP_PAGES,
+            PdfToolId.ROTATE_PAGES,
+            PdfToolId.EXTRACT_PAGES -> navController.navigate("organize/${doc.id}")
+            PdfToolId.COMPRESS_PDF -> navController.navigate("protect/${doc.id}/compress")
+            PdfToolId.PROTECT_PASSWORD -> navController.navigate("protect/${doc.id}/protect")
+            PdfToolId.UNLOCK_PDF -> navController.navigate("protect/${doc.id}/unlock")
+            PdfToolId.WATERMARK -> navController.navigate("protect/${doc.id}/watermark")
+            PdfToolId.HEADER_FOOTER_BATES -> navController.navigate("protect/${doc.id}/header")
+            PdfToolId.FLATTEN_PDF,
+            PdfToolId.SANITIZE_PDF -> navController.navigate("protect/${doc.id}/sanitize")
+            PdfToolId.METADATA_PROPERTIES -> navController.navigate("protect/${doc.id}/metadata")
+            PdfToolId.OCR_RECOGNIZE -> navController.navigate("ocr?docId=${doc.id}")
             else -> navController.navigate("viewer/${doc.id}/${AnnotationToolType.NONE.name}")
         }
     }
 
-    fun launchTool(toolId: AcrobatToolId) {
+    fun launchTool(toolId: PdfToolId) {
         when (toolId) {
-            AcrobatToolId.SCAN_DOCUMENT -> navController.navigate("scanner")
-            AcrobatToolId.MERGE_PDF -> navController.navigate("merge_split/0")
-            AcrobatToolId.SPLIT_PDF -> navController.navigate("merge_split/1")
-            AcrobatToolId.SIGNATURE_LIBRARY -> navController.navigate("signatures")
-            AcrobatToolId.IMAGES_TO_PDF,
-            AcrobatToolId.DOCX_TO_PDF -> navController.navigate("convert/to_pdf")
-            AcrobatToolId.TEXT_TO_PDF -> navController.navigate("convert/text_to_pdf")
-            AcrobatToolId.PDF_TO_IMAGES,
-            AcrobatToolId.PDF_TO_TEXT,
-            AcrobatToolId.PDF_TO_DOCX -> navController.navigate("convert/from_pdf")
-            AcrobatToolId.COMPARE_PDF -> navController.navigate("compare")
-            AcrobatToolId.OCR_RECOGNIZE -> navController.navigate("ocr")
+            PdfToolId.SCAN_DOCUMENT -> navController.navigate("scanner")
+            PdfToolId.MERGE_PDF -> navController.navigate("merge_split/0")
+            PdfToolId.SPLIT_PDF -> navController.navigate("merge_split/1")
+            PdfToolId.SIGNATURE_LIBRARY -> navController.navigate("signatures")
+            PdfToolId.IMAGES_TO_PDF,
+            PdfToolId.DOCX_TO_PDF -> navController.navigate("convert/to_pdf")
+            PdfToolId.TEXT_TO_PDF -> navController.navigate("convert/text_to_pdf")
+            PdfToolId.PDF_TO_IMAGES,
+            PdfToolId.PDF_TO_TEXT,
+            PdfToolId.PDF_TO_DOCX -> navController.navigate("convert/from_pdf")
+            PdfToolId.COMPARE_PDF -> navController.navigate("compare")
+            PdfToolId.OCR_RECOGNIZE -> navController.navigate("ocr")
             else -> {
                 // Single-document tool: ask user which PDF to work on
                 pendingToolRequiringDoc = toolId

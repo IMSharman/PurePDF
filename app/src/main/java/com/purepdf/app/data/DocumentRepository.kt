@@ -217,7 +217,7 @@ class DocumentRepository(
                 title = "PurePDF Quick Start & Interactive Form"
                 author = "PurePDF Studio"
                 subject = "All-in-One On-Device PDF Suite"
-                keywords = "PurePDF, Acrobat, Offline, OCR, Sign, Redact"
+                keywords = "PurePDF, PDF, Offline, OCR, Sign, Redact"
                 creator = "PurePDF Android"
             }
 
@@ -234,14 +234,14 @@ class DocumentRepository(
                 cs.setNonStrokingColor(255, 255, 255)
                 cs.setFont(PDType1Font.HELVETICA_BOLD, 24f)
                 cs.newLineAtOffset(48f, 742f)
-                cs.showText("PurePDF Pro — On-Device PDF Studio")
+                cs.showText("PurePDF — On-Device PDF Studio")
                 cs.endText()
 
                 cs.beginText()
                 cs.setNonStrokingColor(30, 41, 59)
                 cs.setFont(PDType1Font.HELVETICA_BOLD, 16f)
                 cs.newLineAtOffset(48f, 665f)
-                cs.showText("100% Private. Zero Cloud Uploads. Every Acrobat Pro Tool.")
+                cs.showText("100% Private. Zero Cloud Uploads. Complete PDF Toolkit.")
                 cs.endText()
 
                 val bullets = listOf(

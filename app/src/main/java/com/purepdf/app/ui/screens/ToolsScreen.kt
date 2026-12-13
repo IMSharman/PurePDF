@@ -18,24 +18,24 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.purepdf.app.domain.model.AcrobatToolCatalog
-import com.purepdf.app.domain.model.AcrobatToolId
-import com.purepdf.app.domain.model.AcrobatToolItem
+import com.purepdf.app.domain.model.PdfToolCatalog
+import com.purepdf.app.domain.model.PdfToolId
+import com.purepdf.app.domain.model.PdfToolItem
 import com.purepdf.app.domain.model.ToolCategory
 import com.purepdf.app.ui.components.iconForTool
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ToolsScreen(
-    onSelectTool: (AcrobatToolId) -> Unit
+    onSelectTool: (PdfToolId) -> Unit
 ) {
     var query by remember { mutableStateOf("") }
 
     val grouped = remember(query) {
         val filtered = if (query.isBlank()) {
-            AcrobatToolCatalog.allTools
+            PdfToolCatalog.allTools
         } else {
-            AcrobatToolCatalog.allTools.filter {
+            PdfToolCatalog.allTools.filter {
                 it.title.contains(query, ignoreCase = true) ||
                     it.subtitle.contains(query, ignoreCase = true) ||
                     it.category.title.contains(query, ignoreCase = true)
@@ -48,13 +48,15 @@ fun ToolsScreen(
     }
 
     Scaffold(
+        contentWindowInsets = WindowInsets(0, 0, 0, 0),
         topBar = {
             TopAppBar(
+                windowInsets = WindowInsets(0, 0, 0, 0),
                 title = {
                     Column {
                         Text("All PDF Tools", fontWeight = FontWeight.Bold)
                         Text(
-                            "${AcrobatToolCatalog.allTools.size} Acrobat Pro tools • 100% Offline",
+                            "${PdfToolCatalog.allTools.size} PDF tools • 100% Offline",
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -131,7 +133,7 @@ fun ToolsScreen(
 
 @Composable
 private fun ToolGridCard(
-    tool: AcrobatToolItem,
+    tool: PdfToolItem,
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {

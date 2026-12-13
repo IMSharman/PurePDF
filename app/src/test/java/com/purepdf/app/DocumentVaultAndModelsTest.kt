@@ -7,7 +7,7 @@ import android.graphics.Color
 import androidx.test.core.app.ApplicationProvider
 import com.purepdf.app.data.DocumentRepository
 import com.purepdf.app.data.PurePdfDatabase
-import com.purepdf.app.domain.model.AcrobatToolCatalog
+import com.purepdf.app.domain.model.PdfToolCatalog
 import com.purepdf.app.domain.model.NormRect
 import com.purepdf.app.pdf.PdfFillSignEngine
 import com.purepdf.app.pdf.PdfTextSearchEngine
@@ -50,7 +50,7 @@ class DocumentVaultAndModelsTest {
 
         val textEngine = PdfTextSearchEngine()
         val fullText = textEngine.extractAllText(sample.file)
-        assertTrue(fullText.contains("PurePDF Pro"))
+        assertTrue(fullText.contains("PurePDF"))
         assertTrue(fullText.contains("AURORA-2026"))
 
         val bookmarks = textEngine.readBookmarks(sample.file)
@@ -117,9 +117,9 @@ class DocumentVaultAndModelsTest {
         assertEquals(1f, inverted.right, 0.0001f)
         assertEquals(0.8f, inverted.bottom, 0.0001f)
 
-        val ids = AcrobatToolCatalog.allTools.map { it.id }
+        val ids = PdfToolCatalog.allTools.map { it.id }
         assertEquals("Every catalog tool must have a unique ID", ids.size, ids.toSet().size)
-        assertTrue("Catalog should expose >= 25 Acrobat Pro tools", ids.size >= 25)
-        assertTrue(AcrobatToolCatalog.allTools.all { it.title.isNotBlank() && it.subtitle.isNotBlank() })
+        assertTrue("Catalog should expose >= 25 PDF tools", ids.size >= 25)
+        assertTrue(PdfToolCatalog.allTools.all { it.title.isNotBlank() && it.subtitle.isNotBlank() })
     }
 }

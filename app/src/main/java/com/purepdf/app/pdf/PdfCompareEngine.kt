@@ -12,7 +12,7 @@ import java.io.File
 import kotlin.math.abs
 
 /**
- * Adobe Acrobat Pro "Compare Files" Engine:
+ * PurePDF "Compare Files" Engine:
  * - Page-by-page LCS Text Diff (Added / Removed / Unchanged lines)
  * - Pixel-level Visual Diff Heatmap highlighting exact visual changes between two PDF pages
  */

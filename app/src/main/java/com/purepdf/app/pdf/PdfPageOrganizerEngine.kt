@@ -20,7 +20,7 @@ import kotlinx.coroutines.withContext
 import java.io.File
 
 /**
- * Full Acrobat Pro Page Organization Engine:
+ * Full Page Organization Engine:
  * Merge, Split (by ranges or chunks), Reorder, Rotate, Delete, Duplicate,
  * Extract, Insert (Blank/Lined/Grid/Image), and Crop pages.
  */

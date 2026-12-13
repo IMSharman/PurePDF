@@ -24,7 +24,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.purepdf.app.domain.model.AcrobatToolId
+import com.purepdf.app.domain.model.PdfToolId
 import com.purepdf.app.domain.model.PdfDocumentItem
 import com.purepdf.app.pdf.PdfRenderEngine
 import java.text.SimpleDateFormat
@@ -43,37 +43,37 @@ fun formatShortDate(millis: Long): String {
     return SimpleDateFormat("MMM d, yyyy", Locale.US).format(Date(millis))
 }
 
-fun iconForTool(id: AcrobatToolId): ImageVector = when (id) {
-    AcrobatToolId.VIEW_READ -> Icons.Default.Visibility
-    AcrobatToolId.ANNOTATE -> Icons.Default.EditNote
-    AcrobatToolId.EDIT_TEXT_IMAGE -> Icons.Default.TextFields
-    AcrobatToolId.REDACT -> Icons.Default.FormatStrikethrough
-    AcrobatToolId.ORGANIZE_PAGES -> Icons.Default.GridView
-    AcrobatToolId.MERGE_PDF -> Icons.Default.CallMerge
-    AcrobatToolId.SPLIT_PDF -> Icons.Default.CallSplit
-    AcrobatToolId.CROP_PAGES -> Icons.Default.Crop
-    AcrobatToolId.ROTATE_PAGES -> Icons.Default.RotateRight
-    AcrobatToolId.EXTRACT_PAGES -> Icons.Default.ContentCut
-    AcrobatToolId.FILL_SIGN -> Icons.Default.Draw
-    AcrobatToolId.CREATE_FORM -> Icons.Default.CheckBox
-    AcrobatToolId.SIGNATURE_LIBRARY -> Icons.Default.Gesture
-    AcrobatToolId.SCAN_DOCUMENT -> Icons.Default.DocumentScanner
-    AcrobatToolId.OCR_RECOGNIZE -> Icons.Default.FindInPage
-    AcrobatToolId.IMAGES_TO_PDF -> Icons.Default.PhotoLibrary
-    AcrobatToolId.TEXT_TO_PDF -> Icons.Default.NoteAdd
-    AcrobatToolId.DOCX_TO_PDF -> Icons.Default.Description
-    AcrobatToolId.PDF_TO_IMAGES -> Icons.Default.Image
-    AcrobatToolId.PDF_TO_TEXT -> Icons.Default.TextSnippet
-    AcrobatToolId.PDF_TO_DOCX -> Icons.Default.Article
-    AcrobatToolId.COMPRESS_PDF -> Icons.Default.Compress
-    AcrobatToolId.PROTECT_PASSWORD -> Icons.Default.Lock
-    AcrobatToolId.UNLOCK_PDF -> Icons.Default.LockOpen
-    AcrobatToolId.WATERMARK -> Icons.Default.BrandingWatermark
-    AcrobatToolId.HEADER_FOOTER_BATES -> Icons.Default.FormatListNumbered
-    AcrobatToolId.FLATTEN_PDF -> Icons.Default.LayersClear
-    AcrobatToolId.SANITIZE_PDF -> Icons.Default.CleaningServices
-    AcrobatToolId.METADATA_PROPERTIES -> Icons.Default.Info
-    AcrobatToolId.COMPARE_PDF -> Icons.AutoMirrored.Filled.CompareArrows
+fun iconForTool(id: PdfToolId): ImageVector = when (id) {
+    PdfToolId.VIEW_READ -> Icons.Default.Visibility
+    PdfToolId.ANNOTATE -> Icons.Default.EditNote
+    PdfToolId.EDIT_TEXT_IMAGE -> Icons.Default.TextFields
+    PdfToolId.REDACT -> Icons.Default.FormatStrikethrough
+    PdfToolId.ORGANIZE_PAGES -> Icons.Default.GridView
+    PdfToolId.MERGE_PDF -> Icons.Default.CallMerge
+    PdfToolId.SPLIT_PDF -> Icons.Default.CallSplit
+    PdfToolId.CROP_PAGES -> Icons.Default.Crop
+    PdfToolId.ROTATE_PAGES -> Icons.Default.RotateRight
+    PdfToolId.EXTRACT_PAGES -> Icons.Default.ContentCut
+    PdfToolId.FILL_SIGN -> Icons.Default.Draw
+    PdfToolId.CREATE_FORM -> Icons.Default.CheckBox
+    PdfToolId.SIGNATURE_LIBRARY -> Icons.Default.Gesture
+    PdfToolId.SCAN_DOCUMENT -> Icons.Default.DocumentScanner
+    PdfToolId.OCR_RECOGNIZE -> Icons.Default.FindInPage
+    PdfToolId.IMAGES_TO_PDF -> Icons.Default.PhotoLibrary
+    PdfToolId.TEXT_TO_PDF -> Icons.Default.NoteAdd
+    PdfToolId.DOCX_TO_PDF -> Icons.Default.Description
+    PdfToolId.PDF_TO_IMAGES -> Icons.Default.Image
+    PdfToolId.PDF_TO_TEXT -> Icons.Default.TextSnippet
+    PdfToolId.PDF_TO_DOCX -> Icons.Default.Article
+    PdfToolId.COMPRESS_PDF -> Icons.Default.Compress
+    PdfToolId.PROTECT_PASSWORD -> Icons.Default.Lock
+    PdfToolId.UNLOCK_PDF -> Icons.Default.LockOpen
+    PdfToolId.WATERMARK -> Icons.Default.BrandingWatermark
+    PdfToolId.HEADER_FOOTER_BATES -> Icons.Default.FormatListNumbered
+    PdfToolId.FLATTEN_PDF -> Icons.Default.LayersClear
+    PdfToolId.SANITIZE_PDF -> Icons.Default.CleaningServices
+    PdfToolId.METADATA_PROPERTIES -> Icons.Default.Info
+    PdfToolId.COMPARE_PDF -> Icons.AutoMirrored.Filled.CompareArrows
 }
 
 @Composable

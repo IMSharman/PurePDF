@@ -34,7 +34,7 @@ import kotlin.math.hypot
 /**
  * On-Device Camera Scanner Enhancement + Offline ML Kit OCR + Searchable PDF Generator.
  * Embeds invisible selectable OCR text layers (RenderingMode.NEITHER) aligned to exact
- * bounding boxes just like Adobe Acrobat Pro's "Recognize Text (OCR)".
+ * bounding boxes for full-text search and copy support.
  */
 class PdfScannerOcrEngine(
     private val renderEngine: PdfRenderEngine

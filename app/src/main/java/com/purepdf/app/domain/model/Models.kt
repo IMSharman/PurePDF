@@ -307,7 +307,7 @@ enum class ToolCategory(val title: String) {
     COMPARE_INSPECT("Compare & Inspect")
 }
 
-enum class AcrobatToolId {
+enum class PdfToolId {
     VIEW_READ,
     ANNOTATE,
     EDIT_TEXT_IMAGE,
@@ -340,56 +340,56 @@ enum class AcrobatToolId {
     COMPARE_PDF
 }
 
-data class AcrobatToolItem(
-    val id: AcrobatToolId,
+data class PdfToolItem(
+    val id: PdfToolId,
     val title: String,
     val subtitle: String,
     val category: ToolCategory,
     val accentColorHex: Long
 )
 
-object AcrobatToolCatalog {
-    val allTools: List<AcrobatToolItem> = listOf(
+object PdfToolCatalog {
+    val allTools: List<PdfToolItem> = listOf(
         // Edit & Annotate
-        AcrobatToolItem(AcrobatToolId.ANNOTATE, "Comment & Annotate", "Highlight, draw, sticky notes, shapes & stamps", ToolCategory.EDIT_ANNOTATE, 0xFFE11D48),
-        AcrobatToolItem(AcrobatToolId.EDIT_TEXT_IMAGE, "Edit PDF", "Add styled text blocks & embed images", ToolCategory.EDIT_ANNOTATE, 0xFFDC2626),
-        AcrobatToolItem(AcrobatToolId.REDACT, "Redact Permanently", "Permanently scrub & black-out sensitive info", ToolCategory.EDIT_ANNOTATE, 0xFF1E293B),
-        AcrobatToolItem(AcrobatToolId.WATERMARK, "Add Watermark", "Diagonal or tiled custom text watermarks", ToolCategory.EDIT_ANNOTATE, 0xFF7C3AED),
-        AcrobatToolItem(AcrobatToolId.HEADER_FOOTER_BATES, "Headers, Footers & Bates", "Page numbers, dates & Bates stamps", ToolCategory.EDIT_ANNOTATE, 0xFF4F46E5),
+        PdfToolItem(PdfToolId.ANNOTATE, "Comment & Annotate", "Highlight, draw, sticky notes, shapes & stamps", ToolCategory.EDIT_ANNOTATE, 0xFFE11D48),
+        PdfToolItem(PdfToolId.EDIT_TEXT_IMAGE, "Edit PDF", "Add styled text blocks & embed images", ToolCategory.EDIT_ANNOTATE, 0xFFDC2626),
+        PdfToolItem(PdfToolId.REDACT, "Redact Permanently", "Permanently scrub & black-out sensitive info", ToolCategory.EDIT_ANNOTATE, 0xFF1E293B),
+        PdfToolItem(PdfToolId.WATERMARK, "Add Watermark", "Diagonal or tiled custom text watermarks", ToolCategory.EDIT_ANNOTATE, 0xFF7C3AED),
+        PdfToolItem(PdfToolId.HEADER_FOOTER_BATES, "Headers, Footers & Bates", "Page numbers, dates & Bates stamps", ToolCategory.EDIT_ANNOTATE, 0xFF4F46E5),
 
         // Organize Pages
-        AcrobatToolItem(AcrobatToolId.ORGANIZE_PAGES, "Organize Pages", "Reorder, rotate, delete, duplicate & insert", ToolCategory.ORGANIZE, 0xFF0284C7),
-        AcrobatToolItem(AcrobatToolId.MERGE_PDF, "Combine / Merge PDFs", "Merge multiple PDFs into one document", ToolCategory.ORGANIZE, 0xFF0369A1),
-        AcrobatToolItem(AcrobatToolId.SPLIT_PDF, "Split PDF", "Split by page ranges or fixed page chunks", ToolCategory.ORGANIZE, 0xFF0891B2),
-        AcrobatToolItem(AcrobatToolId.CROP_PAGES, "Crop Pages", "Trim margins across single or all pages", ToolCategory.ORGANIZE, 0xFF0D9488),
-        AcrobatToolItem(AcrobatToolId.EXTRACT_PAGES, "Extract Pages", "Save selected pages into a new PDF", ToolCategory.ORGANIZE, 0xFF059669),
+        PdfToolItem(PdfToolId.ORGANIZE_PAGES, "Organize Pages", "Reorder, rotate, delete, duplicate & insert", ToolCategory.ORGANIZE, 0xFF0284C7),
+        PdfToolItem(PdfToolId.MERGE_PDF, "Combine / Merge PDFs", "Merge multiple PDFs into one document", ToolCategory.ORGANIZE, 0xFF0369A1),
+        PdfToolItem(PdfToolId.SPLIT_PDF, "Split PDF", "Split by page ranges or fixed page chunks", ToolCategory.ORGANIZE, 0xFF0891B2),
+        PdfToolItem(PdfToolId.CROP_PAGES, "Crop Pages", "Trim margins across single or all pages", ToolCategory.ORGANIZE, 0xFF0D9488),
+        PdfToolItem(PdfToolId.EXTRACT_PAGES, "Extract Pages", "Save selected pages into a new PDF", ToolCategory.ORGANIZE, 0xFF059669),
 
         // Fill & Sign
-        AcrobatToolItem(AcrobatToolId.FILL_SIGN, "Fill & Sign", "Fill AcroForms, place signatures, initials & dates", ToolCategory.FILL_SIGN, 0xFF2563EB),
-        AcrobatToolItem(AcrobatToolId.CREATE_FORM, "Prepare Form", "Add interactive text, checkbox & signature fields", ToolCategory.FILL_SIGN, 0xFF1D4ED8),
-        AcrobatToolItem(AcrobatToolId.SIGNATURE_LIBRARY, "My Signatures", "Create & manage drawn, typed & image signatures", ToolCategory.FILL_SIGN, 0xFF3B82F6),
+        PdfToolItem(PdfToolId.FILL_SIGN, "Fill & Sign", "Fill AcroForms, place signatures, initials & dates", ToolCategory.FILL_SIGN, 0xFF2563EB),
+        PdfToolItem(PdfToolId.CREATE_FORM, "Prepare Form", "Add interactive text, checkbox & signature fields", ToolCategory.FILL_SIGN, 0xFF1D4ED8),
+        PdfToolItem(PdfToolId.SIGNATURE_LIBRARY, "My Signatures", "Create & manage drawn, typed & image signatures", ToolCategory.FILL_SIGN, 0xFF3B82F6),
 
         // Scan & OCR
-        AcrobatToolItem(AcrobatToolId.SCAN_DOCUMENT, "Scan to PDF", "Camera scanner with perspective crop & filters", ToolCategory.SCAN_OCR, 0xFF0F766E),
-        AcrobatToolItem(AcrobatToolId.OCR_RECOGNIZE, "OCR & Searchable PDF", "Offline text recognition & invisible OCR layer", ToolCategory.SCAN_OCR, 0xFF14B8A6),
+        PdfToolItem(PdfToolId.SCAN_DOCUMENT, "Scan to PDF", "Camera scanner with perspective crop & filters", ToolCategory.SCAN_OCR, 0xFF0F766E),
+        PdfToolItem(PdfToolId.OCR_RECOGNIZE, "OCR & Searchable PDF", "Offline text recognition & invisible OCR layer", ToolCategory.SCAN_OCR, 0xFF14B8A6),
 
         // Convert & Create
-        AcrobatToolItem(AcrobatToolId.IMAGES_TO_PDF, "Images to PDF", "Turn photos & gallery images into a PDF", ToolCategory.CONVERT, 0xFFEA580C),
-        AcrobatToolItem(AcrobatToolId.TEXT_TO_PDF, "Create PDF from Text", "Write or paste Markdown/Text into a clean PDF", ToolCategory.CONVERT, 0xFFD97706),
-        AcrobatToolItem(AcrobatToolId.DOCX_TO_PDF, "Word (.docx) to PDF", "Convert .docx documents offline on-device", ToolCategory.CONVERT, 0xFF2563EB),
-        AcrobatToolItem(AcrobatToolId.PDF_TO_IMAGES, "Export PDF to Images", "Save PDF pages as high-DPI PNG or JPEG", ToolCategory.CONVERT, 0xFFC2410C),
-        AcrobatToolItem(AcrobatToolId.PDF_TO_TEXT, "Export PDF to Text", "Extract clean plain text (.txt) from any PDF", ToolCategory.CONVERT, 0xFFB45309),
-        AcrobatToolItem(AcrobatToolId.PDF_TO_DOCX, "Export PDF to Word", "Convert PDF text into editable .docx file", ToolCategory.CONVERT, 0xFF1D4ED8),
+        PdfToolItem(PdfToolId.IMAGES_TO_PDF, "Images to PDF", "Turn photos & gallery images into a PDF", ToolCategory.CONVERT, 0xFFEA580C),
+        PdfToolItem(PdfToolId.TEXT_TO_PDF, "Create PDF from Text", "Write or paste Markdown/Text into a clean PDF", ToolCategory.CONVERT, 0xFFD97706),
+        PdfToolItem(PdfToolId.DOCX_TO_PDF, "Word (.docx) to PDF", "Convert .docx documents offline on-device", ToolCategory.CONVERT, 0xFF2563EB),
+        PdfToolItem(PdfToolId.PDF_TO_IMAGES, "Export PDF to Images", "Save PDF pages as high-DPI PNG or JPEG", ToolCategory.CONVERT, 0xFFC2410C),
+        PdfToolItem(PdfToolId.PDF_TO_TEXT, "Export PDF to Text", "Extract clean plain text (.txt) from any PDF", ToolCategory.CONVERT, 0xFFB45309),
+        PdfToolItem(PdfToolId.PDF_TO_DOCX, "Export PDF to Word", "Convert PDF text into editable .docx file", ToolCategory.CONVERT, 0xFF1D4ED8),
 
         // Protect & Optimize
-        AcrobatToolItem(AcrobatToolId.COMPRESS_PDF, "Compress & Optimize", "Shrink PDF size with smart image recompression", ToolCategory.PROTECT_OPTIMIZE, 0xFF16A34A),
-        AcrobatToolItem(AcrobatToolId.PROTECT_PASSWORD, "Protect with Password", "AES-256 encryption & granular permissions", ToolCategory.PROTECT_OPTIMIZE, 0xFF15803D),
-        AcrobatToolItem(AcrobatToolId.UNLOCK_PDF, "Unlock PDF", "Remove password protection from owned PDFs", ToolCategory.PROTECT_OPTIMIZE, 0xFF047857),
-        AcrobatToolItem(AcrobatToolId.FLATTEN_PDF, "Flatten Forms & Markup", "Lock all form fields & annotations permanently", ToolCategory.PROTECT_OPTIMIZE, 0xFF475569),
-        AcrobatToolItem(AcrobatToolId.SANITIZE_PDF, "Sanitize Document", "Strip hidden metadata, comments & form data", ToolCategory.PROTECT_OPTIMIZE, 0xFF334155),
+        PdfToolItem(PdfToolId.COMPRESS_PDF, "Compress & Optimize", "Shrink PDF size with smart image recompression", ToolCategory.PROTECT_OPTIMIZE, 0xFF16A34A),
+        PdfToolItem(PdfToolId.PROTECT_PASSWORD, "Protect with Password", "AES-256 encryption & granular permissions", ToolCategory.PROTECT_OPTIMIZE, 0xFF15803D),
+        PdfToolItem(PdfToolId.UNLOCK_PDF, "Unlock PDF", "Remove password protection from owned PDFs", ToolCategory.PROTECT_OPTIMIZE, 0xFF047857),
+        PdfToolItem(PdfToolId.FLATTEN_PDF, "Flatten Forms & Markup", "Lock all form fields & annotations permanently", ToolCategory.PROTECT_OPTIMIZE, 0xFF475569),
+        PdfToolItem(PdfToolId.SANITIZE_PDF, "Sanitize Document", "Strip hidden metadata, comments & form data", ToolCategory.PROTECT_OPTIMIZE, 0xFF334155),
 
         // Compare & Inspect
-        AcrobatToolItem(AcrobatToolId.COMPARE_PDF, "Compare Two PDFs", "Side-by-side visual diff & line-by-line text diff", ToolCategory.COMPARE_INSPECT, 0xFF9333EA),
-        AcrobatToolItem(AcrobatToolId.METADATA_PROPERTIES, "Document Properties", "Inspect & edit PDF title, author & keywords", ToolCategory.COMPARE_INSPECT, 0xFF64748B)
+        PdfToolItem(PdfToolId.COMPARE_PDF, "Compare Two PDFs", "Side-by-side visual diff & line-by-line text diff", ToolCategory.COMPARE_INSPECT, 0xFF9333EA),
+        PdfToolItem(PdfToolId.METADATA_PROPERTIES, "Document Properties", "Inspect & edit PDF title, author & keywords", ToolCategory.COMPARE_INSPECT, 0xFF64748B)
     )
 }

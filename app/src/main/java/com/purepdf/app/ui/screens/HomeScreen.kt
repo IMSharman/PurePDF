@@ -24,7 +24,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.purepdf.app.domain.model.AcrobatToolId
+import com.purepdf.app.domain.model.PdfToolId
 import com.purepdf.app.domain.model.PdfDocumentItem
 import com.purepdf.app.pdf.PdfRenderEngine
 import com.purepdf.app.ui.components.PdfDocumentRowCard
@@ -33,7 +33,7 @@ private data class QuickShortcut(
     val label: String,
     val icon: ImageVector,
     val color: Color,
-    val toolId: AcrobatToolId
+    val toolId: PdfToolId
 )
 
 @Composable
@@ -42,7 +42,7 @@ fun HomeScreen(
     renderEngine: PdfRenderEngine,
     onOpenDocument: (PdfDocumentItem) -> Unit,
     onImportPdf: () -> Unit,
-    onLaunchTool: (AcrobatToolId) -> Unit,
+    onLaunchTool: (PdfToolId) -> Unit,
     onToggleStar: (PdfDocumentItem) -> Unit,
     onShare: (PdfDocumentItem) -> Unit,
     onDelete: (PdfDocumentItem) -> Unit
@@ -52,14 +52,14 @@ fun HomeScreen(
 
     val shortcuts = remember {
         listOf(
-            QuickShortcut("Scan", Icons.Default.DocumentScanner, Color(0xFF0F766E), AcrobatToolId.SCAN_DOCUMENT),
-            QuickShortcut("Merge", Icons.AutoMirrored.Filled.CallMerge, Color(0xFF0284C7), AcrobatToolId.MERGE_PDF),
-            QuickShortcut("Fill & Sign", Icons.Default.Draw, Color(0xFF2563EB), AcrobatToolId.FILL_SIGN),
-            QuickShortcut("Compress", Icons.Default.Compress, Color(0xFF16A34A), AcrobatToolId.COMPRESS_PDF),
-            QuickShortcut("Convert", Icons.Default.SwapHoriz, Color(0xFFEA580C), AcrobatToolId.IMAGES_TO_PDF),
-            QuickShortcut("OCR", Icons.Default.FindInPage, Color(0xFF14B8A6), AcrobatToolId.OCR_RECOGNIZE),
-            QuickShortcut("Protect", Icons.Default.Lock, Color(0xFF7C3AED), AcrobatToolId.PROTECT_PASSWORD),
-            QuickShortcut("Compare", Icons.Default.Difference, Color(0xFF9333EA), AcrobatToolId.COMPARE_PDF)
+            QuickShortcut("Scan", Icons.Default.DocumentScanner, Color(0xFF0F766E), PdfToolId.SCAN_DOCUMENT),
+            QuickShortcut("Merge", Icons.AutoMirrored.Filled.CallMerge, Color(0xFF0284C7), PdfToolId.MERGE_PDF),
+            QuickShortcut("Fill & Sign", Icons.Default.Draw, Color(0xFF2563EB), PdfToolId.FILL_SIGN),
+            QuickShortcut("Compress", Icons.Default.Compress, Color(0xFF16A34A), PdfToolId.COMPRESS_PDF),
+            QuickShortcut("Convert", Icons.Default.SwapHoriz, Color(0xFFEA580C), PdfToolId.IMAGES_TO_PDF),
+            QuickShortcut("OCR", Icons.Default.FindInPage, Color(0xFF14B8A6), PdfToolId.OCR_RECOGNIZE),
+            QuickShortcut("Protect", Icons.Default.Lock, Color(0xFF7C3AED), PdfToolId.PROTECT_PASSWORD),
+            QuickShortcut("Compare", Icons.Default.Difference, Color(0xFF9333EA), PdfToolId.COMPARE_PDF)
         )
     }
 

@@ -1,6 +1,6 @@
 # PurePDF — Native Android All-in-One PDF Studio
 
-**PurePDF** is a **100% on-device, offline-first** native Android app built with **Kotlin** and **Jetpack Compose (Material 3)** delivering the complete Adobe Acrobat Pro toolkit directly on your phone — with zero cloud uploads and complete privacy.
+**PurePDF** is a **100% on-device, offline-first** native Android app built with **Kotlin** and **Jetpack Compose (Material 3)** delivering a complete, professional PDF toolkit directly on your phone — with zero cloud uploads and complete privacy.
 
 ## Features
 

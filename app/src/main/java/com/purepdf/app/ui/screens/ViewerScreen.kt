@@ -516,7 +516,7 @@ fun ViewerScreen(
                         HorizontalDivider()
                     }
 
-                    // Main Acrobat Interactive Toolbar
+                    // Main Interactive PDF Toolbar
                     LazyRow(
                         contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp),
                         horizontalArrangement = Arrangement.spacedBy(6.dp)
@@ -784,7 +784,7 @@ fun ViewerScreen(
         )
     }
 
-    // Keyword Redaction Dialog (Acrobat Pro "Find & Redact")
+    // Keyword Redaction Dialog ("Find & Redact")
     if (showKeywordRedactDialog) {
         var keywordsInput by remember { mutableStateOf("") }
         var overlayText by remember { mutableStateOf("REDACTED") }
